@@ -1,38 +1,7 @@
-Hello there 👋
+# Hi, I'm Brandon 👋
 
-This repository contains the code for my professional portfolio website hosted on GitHub Pages.
+I'm a Staff GRC Analyst at Entrata. Before that I led international compliance at GitHub and FedRAMP products at Adobe.
 
-## Website Overview
+My portfolio is at **[griffeth.github.io/griffeth](https://griffeth.github.io/griffeth/)**, and this repository holds its code: plain HTML, CSS and JavaScript with no build step.
 
-This is a simple portfolio website that serves as a foundation for showcasing my professional experience, skills, and projects. The website is built using HTML, CSS, and JavaScript, and is hosted on GitHub Pages.
-
-## Viewing the Website
-
-You can view the website by visiting [https://griffeth.github.io/griffeth/](https://griffeth.github.io/griffeth/)
-
-## Development
-
-### Structure
-
-The website follows a simple structure:
-- `index.html` - The main HTML file
-- `css/` - Directory containing stylesheets
-- `js/` - Directory containing JavaScript files
-- `images/` - Directory for image assets
-
-### Local Development
-
-To work on this website locally:
-1. Clone this repository to your local machine
-2. Make changes to the HTML, CSS, or JavaScript files
-3. Open `index.html` in your browser to preview changes
-4. Commit and push changes to GitHub to update the live site
-
-## Future Enhancements
-
-This website will be expanded to include:
-- Detailed professional experience
-- Portfolio of projects
-- Skills and expertise
-- Contact information
-- Blog or articles section
+`Brandon-Griffeth-resume.pdf` is made from `resume.html`. After editing that page, print it from Chrome with "Save as PDF" and replace the file.

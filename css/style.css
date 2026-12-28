@@ -772,7 +772,7 @@ footer p {
     font-size: 1.1rem;
 }
 
-.lorem-ipsum {
+.text-panel {
     text-align: left;
     background-color: var(--background-light);
     padding: 35px;
@@ -782,12 +782,12 @@ footer p {
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
 }
 
-.lorem-ipsum p {
+.text-panel p {
     color: var(--text-medium);
     margin-bottom: 20px;
 }
 
-.lorem-ipsum p:last-child {
+.text-panel p:last-child {
     margin-bottom: 0;
 }
 
@@ -1125,4 +1125,81 @@ textarea.form-control {
     .job h3 {
         font-size: 1.4rem;
     }
+}
+
+/* Portfolio tiles: always show the title, since they no longer use photos */
+a.portfolio-item {
+    display: block;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.portfolio-item .portfolio-overlay {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.45) 100%);
+}
+
+.portfolio-item .portfolio-title,
+.portfolio-item .portfolio-category {
+    transform: none;
+}
+
+.portfolio-icon {
+    position: absolute;
+    top: 28px;
+    left: 25px;
+    font-size: 3rem;
+    color: var(--white);
+    z-index: 1;
+}
+
+.portfolio-more {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.job p {
+    color: var(--text-medium);
+}
+
+.job[id] {
+    scroll-margin-top: 110px;
+}
+
+.contact-note {
+    margin-bottom: 25px;
+    color: var(--text-medium);
+}
+
+.contact-note a {
+    color: var(--secondary);
+    overflow-wrap: anywhere;
+}
+
+.print-only {
+    display: none;
+}
+
+/* Used when saving resume.html as a PDF */
+@media print {
+    @page { size: letter; margin: 0.6in 0.7in; }
+    body { background: #fff; color: #111; font-size: 9.5pt; line-height: 1.4; }
+    .main-nav, footer, .page-header h1, .page-header p:not(.print-only), .page-header a, .page-header::before, section h2::after, .skill-category::before, .skill-category h3::after, .cert-list li::before, .volunteer-list li::before { display: none !important; }
+    .print-only { display: block !important; max-width: none !important; margin: 0 !important; font-size: 9.5pt !important; opacity: 1 !important; }
+    .print-only strong { font-size: 19pt; }
+    .page-header, section { background: none; color: #111; padding: 0; margin: 0 0 10pt; text-align: left; border: 0; }
+    .container { max-width: none; padding: 0; }
+    section h2 { color: #4a35a8; font-size: 13pt; text-align: left; margin: 10pt 0 4pt; padding: 0 0 2pt; border-bottom: 1px solid #ccc; break-after: avoid; }
+    section * { opacity: 1 !important; transform: none !important; }
+    .job { background: none; border: 0; border-radius: 0; padding: 0; margin: 0 0 7pt; break-inside: avoid; }
+    .job h3 { background: none; -webkit-text-fill-color: #111; color: #111; font-size: 11pt; margin: 0; }
+    .job-title { color: #111; font-size: 9.5pt; margin: 0; }
+    .job-period { color: #555; font-size: 9pt; margin: 0 0 2pt; }
+    .job ul { padding-left: 14pt; }
+    .job li, .skill-category p, .cert-list li, .volunteer-list li { color: #222; margin: 0; line-height: 1.4; font-size: 9.5pt; }
+    .skills-container, .cert-list, .volunteer-list { display: block; max-width: none; margin: 0; }
+    .skill-category, .cert-list li, .volunteer-list li { background: none; border: 0; box-shadow: none; padding: 0 0 3pt; }
+    .skill-category h3 { color: #111; font-size: 9.5pt; margin: 0; padding: 0; }
+    .skill-category, .cert-list li, .volunteer-list li { border-radius: 0; overflow: visible; }
+    .experience, .skills, .certifications, .volunteer { border-bottom: 0; }
 }
