@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // Get form values
             const name = document.getElementById('name').value.trim();
-            const email = document.getElementById('email').value.trim();
             const message = document.getElementById('message').value.trim();
             
             // Validate form
@@ -23,18 +22,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 document.getElementById('name').classList.remove('error');
             }
             
-            if (email === '') {
-                valid = false;
-                errorMessages.push('Email is required');
-                document.getElementById('email').classList.add('error');
-            } else if (!isValidEmail(email)) {
-                valid = false;
-                errorMessages.push('Please enter a valid email address');
-                document.getElementById('email').classList.add('error');
-            } else {
-                document.getElementById('email').classList.remove('error');
-            }
-            
             if (message === '') {
                 valid = false;
                 errorMessages.push('Message is required');
@@ -45,25 +32,11 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // If form is valid, proceed with submission
             if (valid) {
-                // In a real application, you would send the form data to a server here
-                // For now, we'll just simulate a successful submission
-                
-                // Clear form
-                contactForm.reset();
-                
-                // Show success message
-                showFormMessage('Your message has been sent successfully!', 'success');
-                
-                // Hide success message after a delay
-                setTimeout(() => {
-                    const messageElement = document.querySelector('.form-message');
-                    if (messageElement) {
-                        messageElement.style.opacity = '0';
-                        setTimeout(() => {
-                            messageElement.remove();
-                        }, 500);
-                    }
-                }, 5000);
+                // This site has no server, so open a draft in the visitor's email app
+                const subject = encodeURIComponent(`Website message from ${name}`);
+                const body = encodeURIComponent(message);
+                window.location.href = `mailto:griffeth.brandon@gmail.com?subject=${subject}&body=${body}`;
+                showFormMessage('Your email app should open with a draft. Press send there to reach me. If nothing opened, write to griffeth.brandon@gmail.com.', 'success');
             } else {
                 // Show error message
                 showFormMessage(`Please correct the following errors: ${errorMessages.join(', ')}`, 'error');
@@ -72,11 +45,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Helper functions
-    function isValidEmail(email) {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return emailRegex.test(email);
-    }
-    
     function showFormMessage(message, type) {
         // Remove any existing message
         const existingMessage = document.querySelector('.form-message');
